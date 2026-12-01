@@ -1,0 +1,17 @@
+dataset,model,recordings_with_onsets,onsets,scored_hours_in_those,onsets_per_scored_hour,median_gap_between_onsets_min,share_gap_le_20min,share_windows_within_20min_before_onset,time_in_warning_in_those_recordings,time_in_warning_whole_dataset,share_of_scored_time_in_those_recordings
+SHDB holdout,Detector 30 s,14,321,273.2,1.17,0.3,93.0,6.1,38.1,27.1,68.5
+SHDB holdout,Monitor 20 min,14,321,273.2,1.17,0.3,93.0,6.1,25.0,17.4,68.5
+LTAFDB,Detector 30 s,55,1629,787.4,2.07,1.0,91.0,14.2,45.0,45.8,92.1
+LTAFDB,Monitor 20 min,55,1844,787.4,2.34,0.8,92.0,14.2,24.6,25.6,92.1
+MIT-BIH,Detector 30 s,21,130,133.4,0.97,6.0,72.0,17.6,55.2,55.2,100.0
+MIT-BIH,Monitor 20 min,21,175,133.4,1.31,2.2,81.0,17.6,16.3,16.3,100.0
+CPSC2021,Detector 30 s,47,102,24.5,4.16,1.7,93.0,39.2,62.4,56.6,5.9
+CPSC2021,Monitor 20 min,47,103,24.5,4.2,1.6,93.0,39.2,60.5,54.9,5.9
+LT-ECG,Detector 30 s,39,621,5835.9,0.11,5.8,65.0,1.8,32.2,32.6,99.1
+LT-ECG,Monitor 20 min,39,701,5835.9,0.12,4.0,69.0,1.8,24.9,24.9,99.1
+LT-PPG,Detector 30 s,23,294,1803.8,0.16,5.3,68.0,2.6,70.5,69.3,70.1
+LT-PPG,Monitor 20 min,27,423,1965.3,0.22,3.3,73.0,2.4,55.5,55.0,76.4
+IRIDIA-AF,Detector 30 s,157,331,4884.1,0.07,114.9,30.0,2.0,54.9,55.0,96.3
+IRIDIA-AF,Monitor 20 min,157,346,4883.8,0.07,84.0,36.0,2.0,35.7,35.7,96.3
+Icentia11k,Detector 30 s,5947,17333,1988.9,8.71,2.8,98.0,65.9,75.8,21.3,2.4
+Icentia11k,Monitor 20 min,5986,17822,1991.2,8.95,2.7,98.0,65.8,73.0,20.7,2.4
