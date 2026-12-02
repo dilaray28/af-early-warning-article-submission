@@ -1,4 +1,4 @@
-"""Stage ablation on the SHDB-AF holdout (Table S7):
+"""Stage ablation on the SHDB-AF holdout (Table S5):
   Stage 1 only : the hazard score (current value and its 5-min maximum) as the alert score
   Stage 2 only : Stage-2 elastic-net retrained without the 4 hazard features (26 base + 72 trend), same setting,
                  training windows and patient weights as the final models

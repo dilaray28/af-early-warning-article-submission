@@ -1,4 +1,4 @@
-"""Random-alert comparison and robustness checks for the final alert rule (Figure 3, Note S1, Table S9):
+"""Random-alert comparison and robustness checks for the final alert rule (Figure 3, Note S1, Table S6):
   1. episode sensitivity on all onsets and on onsets with >= 30 / >= 60 min of scored history before them
   2. random shift: K circular shifts of each patient's scores (offset uniform in 10-90% of the patient's scored
      windows); mean random sensitivity and p = (1 + #shifts >= model) / (K + 1); K = 200 (100 for LT-ECG and

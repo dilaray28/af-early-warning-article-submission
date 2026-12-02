@@ -37,7 +37,7 @@ for k, (g, c) in enumerate(GC.items()):
     ax.add_patch(Rectangle((xx, len(MOD) + 0.95), 0.32, 0.22, color=c)); ax.text(xx + 0.42, len(MOD) + 1.06, g, va="center", fontsize=13)
 fig.savefig(os.path.join(OUTD, "fig2_heatmap.png"), dpi=200, bbox_inches="tight", facecolor="white"); plt.close(fig)
 
-# ---- Figure 3: coefficients ----
+# ---- coefficients (Figure S3) ----
 BASE = {"rr_n": "Beat Count", "rr_mean": "Mean RR", "rr_median": "Median RR", "rr_sdnn": "SDNN", "rr_cv": "RR CV", "rr_iqr": "Interquartile Range",
         "rr_skew": "Skewness", "rr_kurt": "Kurtosis", "rr_min": "Minimum RR", "rr_max": "Maximum RR", "rr_range": "RR Range", "rr_p5": "5th Percentile RR",
         "rr_p95": "95th Percentile RR", "rr_frac_short": "Fraction Short RR", "rr_frac_long": "Fraction Long RR", "rr_rmssd": "RMSSD", "rr_pnn50": "pNN50",

@@ -1,4 +1,4 @@
-"""Lift at exactly 80% window recall (Figure 2, Table S6), read from each dataset's precision-recall curve by
+"""Lift at exactly 80% window recall (Figure 2, Table S4), read from each dataset's precision-recall curve by
 linear interpolation at the target recall (as Do et al., J Med Internet Res 2026;28:e72083); lift = precision / share
 of positive windows. Also reports the step version (highest threshold reaching >= 80% recall).
 Output: run_output/final_E2F/paper/lift_exact80.csv"""

@@ -1,6 +1,6 @@
 """Print-size figures (8-pt text, single column 3.3 in, double column 7 in):
   Figure 2: window-level heatmap, ROC-AUC, PR-AUC and lift at 80% window recall (lift_exact80*.csv, paper_numbers.csv)
-  Figure S1: elastic-net coefficients of the 15 most influential features (coefficients.csv)
+  Figure S3: elastic-net coefficients of the 15 most influential features (coefficients.csv)
 Output: run_output/final_E2F/paper/print/ (fig2_heatmap_v8.png = Yilmaz_fig02.png; fig3_coeff.png =
 Yilmaz_supplemental02_large.png)"""
 import os, re
@@ -59,7 +59,7 @@ ax.text(kx, ky + 0.26, "PR-AUC", ha="center", va="center", fontsize=8)
 assert max(right) < XR + 1.95 and kx + kw / 2 < XR + 1.95, ("right-hand panel too wide", max(right))
 fig.savefig(os.path.join(OUT, "fig2_heatmap_v8.png"), dpi=DPI, facecolor="white"); plt.close(fig)
 
-# ---------------- Figure 3: coefficients, 3.3 in ----------------
+# ---------------- Figure S3: coefficients, 3.3 in ----------------
 src = open(os.path.join(HERE, "paper_figures.py"), encoding="utf-8").read(); exec(src[src.index("BASE = {"):src.index("C = pd.read_csv")])
 C = pd.read_csv(os.path.join(PAP, "coefficients.csv"), index_col=0).head(15)
 LBL = ["Detector (30 s)", "Short-Term (5 min)", "Clinical (10 min)", "Early Warning (2–12 min)", "Monitor (20 min)"]

@@ -1,4 +1,4 @@
-"""Stage ablation on the SHDB-AF holdout at matched window recall (Table S7): same variants and fits as
+"""Stage ablation on the SHDB-AF holdout at matched window recall: same variants and fits as
 ablation_stages.py; the threshold is set on the holdout so that every variant reaches the same window recall.
 Output: run_output/final_E2F/supplementary/ablation_stages/ablation_matched_recall_holdout.csv"""
 import os, sys, time

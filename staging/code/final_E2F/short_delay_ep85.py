@@ -1,4 +1,4 @@
-"""Turn-off delay (Table S4): the alert switches off only after the score has been below threshold - 0.05 for m
+"""Turn-off delay: the alert switches off only after the score has been below threshold - 0.05 for m
 consecutive windows, m = 1, 3, 6, 12 (10 s, 30 s, 60 s, 2 min). Thresholds at 85% episode sensitivity: SHDB-AF holdout
 from the training out-of-fold scores; external datasets within each dataset. All datasets except Icentia11k.
 Output: run_output/final_E2F/supplementary/confirm_offdelay/short_delay_ep85.csv"""

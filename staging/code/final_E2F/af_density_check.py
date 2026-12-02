@@ -1,4 +1,4 @@
-"""AF recurrence (Table S10): in recordings with at least one AF onset, scored hours, onsets per hour, median time
+"""AF recurrence: in recordings with at least one AF onset, scored hours, onsets per hour, median time
 between onsets and the share of sinus-rhythm windows within 20 min before an onset.
 Output: run_output/final_E2F/supplementary/af_density/af_density.csv"""
 import os, sys, glob, time

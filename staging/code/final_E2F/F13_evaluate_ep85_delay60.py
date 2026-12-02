@@ -1,4 +1,4 @@
-"""Episode-level results of the final alert rule for every dataset and mode (Figure 3, Table S9). Alert ON when
+"""Episode-level results of the final alert rule for every dataset and mode (Figure 3, Table S6). Alert ON when
 the smoothed score >= threshold; OFF after 6 consecutive scored windows (60 s) below threshold - 0.05; thresholds from
 F10_evaluate_ep85.py; refractory = the model's prediction horizon. Reports episode sensitivity (pooled and per patient),
 patient recall, false alarms per hour, precision and median / mean lead time.

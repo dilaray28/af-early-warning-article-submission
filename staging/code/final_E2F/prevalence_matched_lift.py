@@ -1,4 +1,4 @@
-"""Prevalence-matched lift (Table S8). Lift at 80% window recall depends on the share of positive windows pi:
+"""Prevalence-matched lift. Lift at 80% window recall depends on the share of positive windows pi:
 precision = r*pi / (r*pi + FPR*(1-pi)), where FPR at recall r = 0.80 does not depend on pi. Each external dataset's lift
 is recomputed at the SHDB-AF holdout's share for the same mode: lift_matched = r / (r*pi_h + FPR*(1-pi_h)).
 FPR at 80% recall by linear interpolation on the ROC curve; the same formula at the dataset's own share must reproduce

@@ -1,4 +1,4 @@
-"""Alert thresholds at 85% episode sensitivity (Table S5). SHDB-AF holdout: from the 78 training patients' 5-fold
+"""Alert thresholds at 85% episode sensitivity. SHDB-AF holdout: from the 78 training patients' 5-fold
 out-of-fold episode peaks. External datasets: leave-one-patient-out within each dataset. Alert ON when score >=
 threshold, OFF when score < threshold - 0.05; refractory = the model's prediction horizon.
 Output: run_output/final_E2F/results_ep85/evaluation_ep85.csv (thresholds read by F13 and F14)"""

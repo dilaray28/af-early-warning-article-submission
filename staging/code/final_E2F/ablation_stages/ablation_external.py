@@ -1,4 +1,4 @@
-"""Stage ablation on the external datasets (Table S7), no retraining (all models trained on the 78 SHDB-AF training
+"""Stage ablation on the external datasets (footnote of Table S5), no retraining (all models trained on the 78 SHDB-AF training
 patients): one-stage model on the 26 HRV features, Stage 2 without hazard features, Stage 1 alone (current value and
 5-min maximum), and the final models. All variants on the same windows; PR-AUC, lift at 50/80/90% recall, prevalence.
 Output: run_output/final_E2F/supplementary/ablation_stages/external/ablation_external.csv"""

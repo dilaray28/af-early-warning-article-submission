@@ -1,6 +1,6 @@
 """Figure 3 (episode level): A false alarms per hour, B median lead time, C episode sensitivity of the model versus
 randomly timed alerts (holdout bar, external median with range); x axis = prediction horizon (0.5, 5, 10, 2-12, 20 min).
-Also Figure S2 (ECG versus wrist PPG in the same patients). 3.3 in wide, 300 dpi, 8-pt text.
+Also Figure S4 (ECG versus wrist PPG in the same patients). 3.3 in wide, 300 dpi, 8-pt text.
 Inputs: evaluation_ep85_delay60.csv, robustness_ep85_delay60.csv.
 Outputs: paper/print/Yilmaz_fig03_v3.png (+ _large), Yilmaz_supplemental01_v3_large.png, fig03_v3_panelC_values.csv"""
 import os, shutil

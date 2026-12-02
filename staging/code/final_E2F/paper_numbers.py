@@ -1,4 +1,4 @@
-"""Window-level numbers for the paper (Figure 2, Tables S3, S6 and S7): ROC-AUC, PR-AUC, share of positive windows,
+"""Window-level numbers for the paper (Figure 2, Tables S1, S3, S4 and S5): ROC-AUC, PR-AUC, share of positive windows,
 patients / AF patients / episodes per dataset, Stage-2 training-window counts, the final models' standardized
 coefficients, and the 26-feature ablation on the SHDB-AF holdout (Stage 2 retrained on the 26 base RR features only).
 Output: run_output/final_E2F/paper/ (paper_numbers.csv, coefficients.csv, ablation.csv)"""

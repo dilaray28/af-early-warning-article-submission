@@ -1,4 +1,4 @@
-"""Dataset differences in feature space (Note S2, Table S11). Sinus-rhythm windows from the SHDB-AF training
+"""Dataset differences in feature space. Sinus-rhythm windows from the SHDB-AF training
 patients and every external dataset; per dataset 1,000 pre-AF windows (AF onset within 20 min) and 1,000 other windows
 (seed 0), standardized with the final Detector model's scaler.
   (1) dataset classifier: multinomial logistic regression, patient-grouped 5-fold cross-validation, balanced accuracy
