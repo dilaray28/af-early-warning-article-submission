@@ -56,9 +56,9 @@ def false_alarms(T, ok, ps, thr, lead, H, h=0.05):
     code, we, wk, keys = T.code, T.we, T.wk, T.keys; W = lead + H
     st = alarm_state(code, we, ok, ps, thr, h=h)
     prev = np.r_[False, st[:-1]]; prev[T.start_row] = False; sw = np.flatnonzero(st & ~prev); ak = wk[sw]
-    j = np.searchsorted(keys, ak + lead, side="left"); jj = np.minimum(j, len(keys) - 1)          # Fix 1
+    j = np.searchsorted(keys, ak + lead, side="left"); jj = np.minimum(j, len(keys) - 1)          # next onset at or after the alert
     hit = (j < len(keys)) & (keys[jj] // BIG == code[sw]) & (keys[jj] - ak <= W)
-    j3 = np.searchsorted(keys, wk + lead, side="left"); jj3 = np.minimum(j3, len(keys) - 1)       # Fix 2
+    j3 = np.searchsorted(keys, wk + lead, side="left"); jj3 = np.minimum(j3, len(keys) - 1)       # next onset at or after each window
     in_int = st & ok & (j3 < len(keys)) & (keys[jj3] // BIG == code) & (keys[jj3] - wk < W)
     run_id = np.cumsum(st & ~prev); run_id[~st] = 0
     t_first = pd.Series(we[in_int]).groupby(run_id[in_int]).min().reindex(np.arange(1, len(sw) + 1)).to_numpy()

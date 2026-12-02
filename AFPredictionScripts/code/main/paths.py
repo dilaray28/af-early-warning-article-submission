@@ -24,7 +24,7 @@ for sub in ("features", "hazard", "models", "scores", "results"): os.makedirs(os
 IRIDIA_DIR = r"C:\Users\<user>\Downloads\iridia-af-records-v1.0.1\iridia-af-records-v1.0.1"
 WINDOW_FILES["IRIDIA-AF"] = (os.path.join(OUT, "windows", "IRIDIA-AF_windows.parquet"), "end", None)
 # The external window files above use different definitions for 7 base RR features
-# than the SHDB training file. featfix/F3_external_windows.py writes copies with those 7 features recomputed from the
+# than the SHDB training file. external_features/F3_external_windows.py writes copies with those 7 features recomputed from the
 # raw beats under the training definitions (all other columns unchanged); the pipeline reads these copies.
 # The original files (above) stay untouched and are still the input of F3.
 ORIGINAL_WINDOW_FILES = dict(WINDOW_FILES)

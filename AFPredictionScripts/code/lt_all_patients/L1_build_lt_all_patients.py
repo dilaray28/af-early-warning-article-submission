@@ -7,7 +7,7 @@ Window rules, as in the stored files: AF = runs of >= 5 AF-labeled beats, runs <
 every 10 s; RR 0.25-2.0 s, >= 10 RR; time to the next AF start from the window start; ECG: window skipped if its start
 or midpoint lies in AF, RR = stored 'rr' at the beat times; PPG: window skipped if its start lies in AF, pulse
 intervals from PPG_GREEN peaks (0.5-8 Hz band-pass, minimum distance 0.3 s, prominence 0.3 SD), PPG sessions placed on
-the ECG clock. 7 features under the training definitions (featfix/F3_external_windows.py).
+the ECG clock. 7 features under the training definitions (external_features/F3_external_windows.py).
   mode "check": rebuild patients that are in the stored files and compare with run_output/windows/LT-*_windows.parquet
   mode "build": build the eight patients and write stored + new patients to
                 run_output/lt_all_patients/windows_all/LT-ECG-ALL_windows.parquet and LT-PPG-ALL_windows.parquet
@@ -28,7 +28,7 @@ SEVEN = ["rr_skew", "rr_kurt", "rr_frac_short", "rr_frac_long", "rr_jump_rate", 
 COLS = ["UID", "record_id", "win_start_sec", "win_end_sec", "at_risk", "time_to_next_af_sec"] + CORE_FEATS
 
 
-def seven_training(rr):   # featfix/F3_external_windows.py, definition S
+def seven_training(rr):   # external_features/F3_external_windows.py, definition S
     x = rr[(rr >= RR_MIN) & (rr <= RR_MAX)]
     if len(x) < 10: return [np.nan] * 7
     d = np.diff(x); md = np.median(x); h = len(x) // 2; a, b = x[:h], x[h:]

@@ -37,7 +37,7 @@ SH = {"Detector 30 s": "Detector (30 s)", "Short-Term 5 min": "Short-Term (5 min
       "Early Warning 2-12 min": "Early Warning (2–12 min)", "Monitor 20 min": "Monitor (20 min)"}
 main = R[((R.dataset == "SHDB holdout") & (R.threshold == "fixed")) | ((R.dataset != "SHDB holdout") & (R.threshold == "calibrated"))]
 L = ["# Main table (SHDB holdout: fixed training thresholds; others: site-calibrated)", "",
-     "False alarms: hysteresis ±0.05, Fix 1 + Fix 2, refractory = own window, per all scored hours. Recall, lead time and "
+     "False alarms: hysteresis ±0.05, refractory = own window, per all scored hours. Recall, lead time and "
      "time in warning: score ≥ threshold. Code: code/final_E2F/F05_evaluate_E2F.py.", "",
      "| Dataset | Model | ROC | Lift | Window recall | Episodes | Episode recall | Patient recall | Mean lead (min) | False alarms/h | Time in warning |",
      "|---|---|---|---|---|---|---|---|---|---|---|"]

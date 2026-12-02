@@ -1,13 +1,13 @@
 """Icentia11k window files with the same 7 base RR features recomputed under the training definitions (as
 F3_external_windows.py); beats from the raw annotations (symbols N, S, V, Q).
-Input: run_output/icentia/windows/part-*.parquet. Output: run_output/icentia/windows_featfix/part-*.parquet"""
+Input: run_output/icentia/windows/part-*.parquet. Output: run_output/icentia/windows_training_definitions/part-*.parquet"""
 import os, sys, glob, time
 import numpy as np, pandas as pd, wfdb
 from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "main")); sys.path.insert(0, HERE)
 import paths
 BASE = "C:/Users/<user>/Downloads/icentia11k_sample"
-IN = os.path.join(paths.OUT, "icentia", "windows"); DST = os.path.join(paths.OUT, "icentia", "windows_featfix")
+IN = os.path.join(paths.OUT, "icentia", "windows"); DST = os.path.join(paths.OUT, "icentia", "windows_training_definitions")
 
 
 def seven_fn():
@@ -48,5 +48,5 @@ if __name__ == "__main__":
          f"Parts {len(R)}, windows {sum(r[1] for r in R):,}, patients {sum(r[2] for r in R):,}.",
          f"E reproduces the stored 7 features: min share over parts {min(r[3] for r in R)*100:.4f}%, NaN pattern equal in all parts: "
          f"{all(r[4] for r in R)}, max abs diff {max(r[5] for r in R):.1e}.", f"Failed parts (not written): {bad or 'none'}"]
-    open(os.path.join(paths.OUT, "results", "featfix_icentia_windows.md"), "w", encoding="utf-8").write("\n".join(L) + "\n"); print("\n".join(L))
+    open(os.path.join(paths.OUT, "results", "icentia_windows_features.md"), "w", encoding="utf-8").write("\n".join(L) + "\n"); print("\n".join(L))
     sys.exit(1 if bad else 0)

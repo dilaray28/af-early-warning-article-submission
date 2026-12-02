@@ -9,7 +9,7 @@ read by the dataset's own scoring code (python_entry/score_2021.py); the beat sy
 Rules in all modes: intervals <= 2 s apart are merged; beats = beat annotations only (rhythm flags are not beats);
 120-s windows every 10 s from the first beat; a window is skipped if its start or midpoint lies in AF; RR 0.25-2.0 s,
 >= 10 RR; time to the next AF start measured from the window start; 7 features under the training definitions
-(featfix/F3_external_windows.py). Existing outputs are not overwritten."""
+(external_features/F3_external_windows.py). Existing outputs are not overwritten."""
 import os, sys, glob, time
 import numpy as np, pandas as pd, wfdb
 from scipy.stats import skew, kurtosis
@@ -26,7 +26,7 @@ exec(open(os.path.join(HERE, "..", "library", "window_hrv.py"), encoding="utf-8"
 SEVEN = ["rr_skew", "rr_kurt", "rr_frac_short", "rr_frac_long", "rr_jump_rate", "rr_mean_diff", "rr_sd_diff"]
 
 
-def seven_training(rr):   # featfix/F3_external_windows.py, definition S
+def seven_training(rr):   # external_features/F3_external_windows.py, definition S
     x = rr[(rr >= RR_MIN) & (rr <= RR_MAX)]
     if len(x) < 10: return [np.nan] * 7
     d = np.diff(x); md = np.median(x); h = len(x) // 2; a, b = x[:h], x[h:]

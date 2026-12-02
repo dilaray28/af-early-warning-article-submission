@@ -3,7 +3,7 @@
 Top row: ROC curves. Bottom row: precision-recall curves with precision shown as lift (precision divided by the
 dataset's share of pre-AF windows), so that datasets with different shares can be compared; the value at 80% recall is
 the lift of Figure 2 / Table S4. Check: ROC-AUC and PR-AUC recomputed here must equal the values of the article
-(run_output/corrected_datasets/final_tables_v2/paper_numbers.csv).
+(run_output/article_results/tables/paper_numbers.csv).
 Usage: W1_roc_pr_curves.py [output folder name] [folder of an earlier run, to redraw without recomputing]
 (default run_output/curves; not overwritten)."""
 import os, sys, glob, time
@@ -26,7 +26,7 @@ MODES = {"Detector 30 s": ("ins_det", "label_af_lead0_within_30s", "Detector (30
          "Monitor 20 min": ("ins_mo", "label_af_lead0_within_1200s", "Monitor (20 min)")}
 COL = {"SHDB holdout": "#000000", "LTAFDB": "#257de0", "MIT-BIH": "#f47230", "CPSC2021": "#00b894", "LT-ECG": "#f2a600", "LT-PPG": "#ee7fac", "IRIDIA-AF": "#008a17", "Icentia11k": "#6a4ce2"}
 NAME = {"SHDB holdout": "SHDB-AF holdout"}
-REF = pd.read_csv(os.path.join(RUN, "corrected_datasets", "final_tables_v2", "paper_numbers.csv")).set_index(["dataset", "model"])
+REF = pd.read_csv(os.path.join(RUN, "article_results", "tables", "paper_numbers.csv")).set_index(["dataset", "model"])
 FG = np.r_[np.logspace(-4, -2, 60), np.linspace(0.0101, 1, 300)]; RG = np.linspace(0.02, 1, 197); C, rows = {}, []
 REUSE = os.path.join(RUN, sys.argv[2]) if len(sys.argv) > 2 else None            # optional: redraw from the curves saved by an earlier run of this script
 for ds, paths in ([] if REUSE else FILES.items()):

@@ -1,11 +1,11 @@
-"""R3b: the result tables of the article. The rows of CPSC2021, LT-ECG and LT-PPG in the tables of final_E2F are replaced
+"""R4: the result tables of the article. The rows of CPSC2021, LT-ECG and LT-PPG in the tables of final_E2F are replaced
 by the results of CPSC2021-AF-74 (AF from the rhythm annotations, 74 patients; C8), LT-ECG-ALL and LT-PPG-ALL (all patients; L2).
 1. Episode-level evaluation of the three datasets with the code of final_E2F/F13_evaluate_ep85_delay60.py (all columns).
 2. Window-level values of the three datasets: share of pre-AF windows, ROC-AUC, PR-AUC, lift at exactly 80% recall
    (final_E2F/lift_exact80.py), false-positive rate at 80% recall and lift at the holdout's share of pre-AF windows
    (final_E2F/prevalence_matched_lift.py formula), dataset counts (patients, AF patients, onsets, windows).
 3. Merged tables: evaluation_ep85_delay60.csv, robustness_ep85_delay60.csv, lift_exact80.csv, paper_numbers.csv, af_density.csv
-Output: run_output/corrected_datasets/final_tables_v2/ (not overwritten)."""
+Output: run_output/article_results/tables/ (not overwritten)."""
 import os, sys, time, shutil
 import numpy as np, pandas as pd
 from sklearn.metrics import roc_auc_score, average_precision_score, precision_recall_curve
@@ -25,7 +25,7 @@ BAND = 0.05; M_OFF = 6; t0 = time.time(); HOLD = {}; REF = None
 def log(m): print(f"[{time.time()-t0:.0f}s] {m}", flush=True)
 
 
-RUN = os.path.abspath(os.path.join(CODE, "..", "run_output")); OUTD = os.path.join(RUN, "corrected_datasets", "final_tables_v2"); assert not os.path.exists(OUTD), "exists - not overwriting"; os.makedirs(OUTD)
+RUN = os.path.abspath(os.path.join(CODE, "..", "run_output")); OUTD = os.path.join(RUN, "article_results", "tables"); assert not os.path.exists(OUTD), "exists - not overwriting"; os.makedirs(OUTD)
 FILES = {"CPSC2021": os.path.join(RUN, "cpsc2021_af_only", "without_flutter_patients", "scores", "CPSC2021-AF-74.parquet"),
          "LT-ECG": os.path.join(RUN, "lt_all_patients", "pipeline", "scores", "LT-ECG-ALL.parquet"),
          "LT-PPG": os.path.join(RUN, "lt_all_patients", "pipeline", "scores", "LT-PPG-ALL.parquet")}
@@ -51,12 +51,12 @@ for name, path in FILES.items():
                        roc=roc_auc_score(y, q), pr_auc=average_precision_score(y, q), lift_exact80_interp=li, lift_exact80_step=ls, fpr_at_80_recall=fpr,
                        holdout_share_pct=HS[m], lift_at_holdout_share=lift_h))
     log(f"{name} done")
-EV = pd.DataFrame(EV); WL = pd.DataFrame(WL); EV.to_csv(os.path.join(OUTD, "new_datasets_evaluation.csv"), index=False); WL.to_csv(os.path.join(OUTD, "new_datasets_window_level.csv"), index=False)
+EV = pd.DataFrame(EV); WL = pd.DataFrame(WL); EV.to_csv(os.path.join(OUTD, "cpsc2021_lt_evaluation.csv"), index=False); WL.to_csv(os.path.join(OUTD, "cpsc2021_lt_window_level.csv"), index=False)
 ch = list(FILES)
 E0 = pd.read_csv(os.path.join(RUN, "final_E2F", "results_ep85", "delay60", "evaluation_ep85_delay60.csv"))
 pd.concat([E0[~E0.dataset.isin(ch)], EV[E0.columns]], ignore_index=True).to_csv(os.path.join(OUTD, "evaluation_ep85_delay60.csv"), index=False)
 R0 = pd.read_csv(os.path.join(RUN, "final_E2F", "results_ep85", "robustness_delay60", "robustness_ep85_delay60.csv"))
-R1 = pd.read_csv(os.path.join(RUN, "corrected_datasets", "robustness_delay60", "robustness_ep85_delay60_corrected.csv")); MAP = {"CPSC2021-AF-74": "CPSC2021", "LT-ECG-ALL": "LT-ECG", "LT-PPG-ALL": "LT-PPG"}
+R1 = pd.read_csv(os.path.join(RUN, "article_results", "robustness_delay60", "robustness_ep85_delay60_cpsc2021_lt.csv")); MAP = {"CPSC2021-AF-74": "CPSC2021", "LT-ECG-ALL": "LT-ECG", "LT-PPG-ALL": "LT-PPG"}
 R1 = pd.concat([R1, pd.read_csv(os.path.join(RUN, "cpsc2021_af_only", "without_flutter_patients", "robustness_delay60", "robustness_ep85_delay60_cpsc74.csv"))], ignore_index=True)
 R1 = R1[R1.dataset.isin(MAP)].assign(dataset=lambda d: d.dataset.map(MAP))
 pd.concat([R0[~R0.dataset.isin(ch)], R1[R0.columns]], ignore_index=True).to_csv(os.path.join(OUTD, "robustness_ep85_delay60.csv"), index=False)
@@ -67,7 +67,7 @@ for r in WL.itertuples():
     k = (P1.dataset == r.dataset) & (P1.model == r.model); assert k.sum() == 1
     for c in ("patients", "af_patients", "onsets", "windows", "positives_pct", "roc", "pr_auc"): P1.loc[k, c] = getattr(r, c)
 P1.to_csv(os.path.join(OUTD, "paper_numbers.csv"), index=False); shutil.copy(os.path.join(PAP, "coefficients.csv"), os.path.join(OUTD, "coefficients.csv"))
-D0 = pd.read_csv(os.path.join(RUN, "final_E2F", "supplementary", "af_density", "af_density.csv")); D1 = pd.concat([pd.read_csv(os.path.join(RUN, "corrected_datasets", "af_density", "af_density_corrected.csv")), pd.read_csv(os.path.join(RUN, "corrected_datasets", "af_density_cpsc74", "af_density_cpsc74.csv"))], ignore_index=True)
+D0 = pd.read_csv(os.path.join(RUN, "final_E2F", "supplementary", "af_density", "af_density.csv")); D1 = pd.concat([pd.read_csv(os.path.join(RUN, "article_results", "af_density", "af_density_cpsc2021_lt.csv")), pd.read_csv(os.path.join(RUN, "article_results", "af_density_cpsc74", "af_density_cpsc74.csv"))], ignore_index=True)
 D1 = D1[D1.dataset.isin(MAP)].assign(dataset=lambda d: d.dataset.map(MAP)); pd.concat([D0[~D0.dataset.isin(ch)], D1[D0.columns]], ignore_index=True).to_csv(os.path.join(OUTD, "af_density.csv"), index=False)
 pd.set_option("display.width", 250); pd.set_option("display.max_columns", 40)
 print(WL.round(3).to_string(index=False)); print(EV[["dataset", "model", "threshold_median", "threshold_min", "threshold_max", "episodes", "episode_sens", "fa_h_reach", "median_lead", "patient_recall", "af_patients"]].round(3).to_string(index=False))

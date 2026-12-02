@@ -27,8 +27,8 @@ for rec, idx in W.groupby("UID").indices.items():
 cor = W.copy(); cor["time_to_next_af_sec"] = tte; cor["at_risk"] = 1; cor = cor[keep][cols]
 cor.to_parquet(DST, index=False)
 print(f"IRIDIA-AF: {len(cor):,} windows, {cor.UID.nunique()} patients -> {DST}  [{time.time()-t0:.0f}s]", flush=True)
-REF = os.path.join(paths.OUT, "iridia_full", "iridia_windows_corrected.parquet")
+REF = os.path.join(paths.OUT, "iridia_full", "iridia_windows_reference.parquet")
 if os.path.exists(REF):
     r = pd.read_parquet(REF); a = pd.read_parquet(DST)
     pd.testing.assert_frame_equal(a.reset_index(drop=True), r.reset_index(drop=True))
-    print("CHECK passed: identical to I1's corrected window file", flush=True)
+    print("CHECK passed: identical to the reference window file", flush=True)

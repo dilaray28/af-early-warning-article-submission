@@ -82,7 +82,7 @@ CFG = {"LTAFDB": ("UID", ld_ltafdb, str), "MIT-BIH": ("UID", ld_mitbih, str), "C
        "LT-ECG": ("UID", ld_ltecg, lambda u: str(u).replace("patient_", "")), "LT-PPG": ("UID", ld_ltppg, lambda u: str(u).replace("patient_", ""))}
 todo = sys.argv[1:] or list(CFG)
 os.makedirs(os.path.join(paths.OUT, "windows"), exist_ok=True)
-rep = os.path.join(paths.OUT, "results", "featfix_external_windows.md")
+rep = os.path.join(paths.OUT, "results", "external_windows_features.md")
 L = [f"# F3: external windows, 7 features under the training definitions ({time.strftime('%Y-%m-%d %H:%M')})", "",
      "| Dataset | Windows | Records | E reproduces stored 7 features (non-NaN cells) | NaN pattern equal | max abs(E - stored) | Written |", "|---|---|---|---|---|---|---|"]
 bad = []

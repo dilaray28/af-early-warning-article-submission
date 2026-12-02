@@ -2,12 +2,12 @@
 fixed training thresholds of final_E2F/F14_robustness_ep85_delay60.py, for
 CPSC2021-AFIB, CPSC2021-AF, LT-PPG-ALL (42 patients) and LT-ECG-ALL (45 patients), in this order. F14's code is loaded
 as text; only its output folder, its dataset list and the number of shifts are replaced. Random generator: F14's seed.
-Output: run_output/corrected_datasets/robustness_delay60/robustness_ep85_delay60_corrected.csv (not overwritten)."""
+Output: run_output/article_results/robustness_delay60/robustness_ep85_delay60_cpsc2021_lt.csv (not overwritten)."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); CODE = os.path.abspath(os.path.join(HERE, "..")); F14 = os.path.join(CODE, "final_E2F", "F14_robustness_ep85_delay60.py")
 src = open(F14, encoding="utf-8").read()
 EDITS = [('OUTD = os.path.join(BASE, "robustness_delay60"); OUTF = os.path.join(OUTD, "robustness_ep85_delay60.csv")',
-          'OUTD = os.path.join(RUN, "corrected_datasets", "robustness_delay60"); OUTF = os.path.join(OUTD, "robustness_ep85_delay60_corrected.csv")'),
+          'OUTD = os.path.join(RUN, "article_results", "robustness_delay60"); OUTF = os.path.join(OUTD, "robustness_ep85_delay60_cpsc2021_lt.csv")'),
          ('K = {"LT-ECG": 100, "IRIDIA-AF": 100, "Icentia11k": 20}', 'K = {"LT-ECG": 100, "LT-ECG-ALL": 100, "IRIDIA-AF": 100, "Icentia11k": 20}')]
 for a, b in EDITS: assert src.count(a) == 1, a; src = src.replace(a, b)
 cut = src.index("\nROWS = []; E = "); src = src[:cut] + '''

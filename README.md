@@ -18,13 +18,13 @@ The models are trained on SHDB-AF and evaluated on the SHDB-AF holdout and seven
 |---|---|
 | `AFPredictionScripts/code/` | All scripts (listed below) |
 | `AFPredictionScripts/run_output/models/` | The final Stage-1 and Stage-2 models |
-| `AFPredictionScripts/run_output/corrected_datasets/final_tables_v2/` | The result tables (CSV) of the article |
+| `AFPredictionScripts/run_output/article_results/tables/` | The result tables (CSV) of the article |
 | `AFPredictionScripts/run_output/article_figures/` | Figures 2–4 and S1–S4 of the article |
 | `AFPredictionScripts/run_output/curves/` | The points of the ROC and precision–recall curves of Figure S1 |
 | `AFPredictionScripts/run_output/final_E2F/` | The tables written by the `final_E2F` scripts, which the result tables of the article build on |
 | `AFPredictionScripts/data_cohorts/` | Icentia11k patient IDs used in the analysis |
 
-For CPSC2021, LT-ECG and LT-PPG, the tables in `final_E2F/` were computed from the stored window files. The article uses the window files built by `cpsc2021_afib/` and `lt_all_patients/`; their results are in `corrected_datasets/final_tables_v2/`.
+For CPSC2021, LT-ECG and LT-PPG, the tables in `final_E2F/` were computed from the stored window files. The article uses the window files built by `cpsc2021_afib/` and `lt_all_patients/`; their results are in `article_results/tables/`.
 
 The databases themselves are public and are not included. To set up and run:
 
@@ -38,11 +38,11 @@ The databases themselves are public and are not included. To set up and run:
 
 1. **Window files**
    1. `iridia/I0_build_iridia_windows.py`
-   2. `featfix/F3_external_windows.py`
+   2. `external_features/F3_external_windows.py`
    3. `icentia/08_icentia_build_and_score.py`
-   4. `featfix/F4_icentia_windows.py`. Then use its output folder `run_output/icentia/windows_featfix/` as `run_output/icentia/windows/`.
+   4. `external_features/F4_icentia_windows.py`. Then use its output folder `run_output/icentia/windows_training_definitions/` as `run_output/icentia/windows/`.
    5. `cpsc2021_afib/C1_build_cpsc2021_afib_windows.py`, once with the argument `afonly` and once with `afib`
-   6. `lt_all_patients/L1_build_lt_missing_patients.py build`
+   6. `lt_all_patients/L1_build_lt_all_patients.py build`
 2. **Main pipeline:** `main/01_features.py`, `02_stage1_hazard.py`, `03b_stage2_final.py`, `04_scores.py`, `05_evaluate.py`.
 3. **External scoring**
    1. `experiments/min30/E1_externals_min30.py`, then `experiments/min30/E2_icentia_min30.py`
@@ -55,10 +55,10 @@ The databases themselves are public and are not included. To set up and run:
    4. `persistence_ep85.py`, then `short_delay_ep85.py`
    5. `paper_numbers.py`, then `lift_exact80.py`, `lift_exact80_icentia_now.py` and `prevalence_matched_lift.py`
    6. `af_density_check.py`, the three `ablation_stages/` scripts and `T2_tsne_E.py`
-   7. `cpsc2021_afib/C9_robustness_without_flutter_patients.py`, then `corrected_datasets/R1`, `R2` and `R2b`
-   8. `corrected_datasets/R3b_final_tables_cpsc74.py`, which writes the result tables of the article
+   7. `cpsc2021_afib/C9_robustness_without_flutter_patients.py`, then `article_results/R1`, `R2` and `R3`
+   8. `article_results/R4_article_tables.py`, which writes the result tables of the article
 5. **Figures**
-   1. `corrected_datasets/R4b_figures_cpsc74.py` (Figures 2, 3 and S4)
+   1. `article_results/R5_article_figures.py` (Figures 2, 3 and S4)
    2. `final_E2F/paper_fig04_coeff.py` (Figure 4) and `final_E2F/paper_figures_print.py` (Figure S3)
    3. `curves/W1_roc_pr_curves.py`, then `curves/W2_roc_pr_curves_tall.py` (Figure S1)
    4. `example_patient/E2_example_alert.py` (Figure S2)
@@ -86,7 +86,7 @@ The databases themselves are public and are not included. To set up and run:
 | `04_scores.py` | Scores every window with the final models, applying rolling-max smoothing. |
 | `05_evaluate.py` | Evaluates windows and episodes with training and dataset-calibrated thresholds; the external scoring step uses it. |
 
-### `AFPredictionScripts/code/featfix/` and `AFPredictionScripts/code/iridia/`
+### `AFPredictionScripts/code/external_features/` and `AFPredictionScripts/code/iridia/`
 
 | Script | What it does |
 |---|---|
@@ -114,7 +114,7 @@ The databases themselves are public and are not included. To set up and run:
 
 | Script | What it does |
 |---|---|
-| `L1_build_lt_missing_patients.py` | Builds the LT-ECG and LT-PPG window files with all patients (45 and 42). |
+| `L1_build_lt_all_patients.py` | Builds the LT-ECG and LT-PPG window files with all patients (45 and 42). |
 | `L2_score_lt_all.py` | Scores those windows with the final models. |
 
 ### `AFPredictionScripts/code/experiments/`
@@ -153,14 +153,14 @@ The databases themselves are public and are not included. To set up and run:
 | `ablation_stages/ablation_external.py` | Runs the same ablation on the external datasets. |
 | `T2_tsne_E.py` | Analyzes differences between datasets: a dataset classifier, the pre-AF shift of each feature and cosine similarity between datasets. |
 
-### `AFPredictionScripts/code/corrected_datasets/`: result tables of the article
+### `AFPredictionScripts/code/article_results/`: result tables of the article
 
 | Script | What it does |
 |---|---|
-| `R1_robustness_corrected_datasets.py` | Runs the random-shift comparison and confidence intervals of `F14` for the CPSC2021 and LT window files built by `C1` and `L1`. |
-| `R2_af_density_corrected_datasets.py`, `R2b_af_density_cpsc74.py` | Compute the AF recurrence statistics of `af_density_check.py` for the same files. |
-| `R3b_final_tables_cpsc74.py` | Writes the result tables of the article: the rows of CPSC2021, LT-ECG and LT-PPG are replaced by the results of the 74-patient CPSC2021 cohort and of LT-ECG and LT-PPG with all patients (Tables S1, S4 and S6). |
-| `R4b_figures_cpsc74.py` | Draws Figures 2, 3 and S4 from those tables. |
+| `R1_robustness_cpsc2021_lt.py` | Runs the random-shift comparison and confidence intervals of `F14` for the CPSC2021 and LT window files built by `C1` and `L1`. |
+| `R2_af_density_cpsc2021_lt.py`, `R3_af_density_cpsc74.py` | Compute the AF recurrence statistics of `af_density_check.py` for the same files. |
+| `R4_article_tables.py` | Writes the result tables of the article: the rows of CPSC2021, LT-ECG and LT-PPG are replaced by the results of the 74-patient CPSC2021 cohort and of LT-ECG and LT-PPG with all patients (Tables S1, S4 and S6). |
+| `R5_article_figures.py` | Draws Figures 2, 3 and S4 from those tables. |
 
 ### `AFPredictionScripts/code/final_E2F/`: figures
 
