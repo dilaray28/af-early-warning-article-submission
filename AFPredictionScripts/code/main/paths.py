@@ -1,5 +1,5 @@
 """Input and output locations of the pipeline. Set the paths to your own copies of the datasets before running;
-every output is written under staging/run_output."""
+every output is written under AFPredictionScripts/run_output."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "library"))

@@ -16,20 +16,20 @@ The models are trained on SHDB-AF and evaluated on the SHDB-AF holdout and seven
 
 | Folder | Contents |
 |---|---|
-| `staging/code/` | All scripts (listed below) |
-| `staging/run_output/models/` | The final Stage-1 and Stage-2 models |
-| `staging/run_output/corrected_datasets/final_tables_v2/` | The result tables (CSV) of the article |
-| `staging/run_output/article_figures/` | Figures 2–4 and S1–S4 of the article |
-| `staging/run_output/curves/` | The points of the ROC and precision–recall curves of Figure S1 |
-| `staging/run_output/final_E2F/` | The tables written by the `final_E2F` scripts, which the result tables of the article build on |
-| `staging/data_cohorts/` | Icentia11k patient IDs used in the analysis |
+| `AFPredictionScripts/code/` | All scripts (listed below) |
+| `AFPredictionScripts/run_output/models/` | The final Stage-1 and Stage-2 models |
+| `AFPredictionScripts/run_output/corrected_datasets/final_tables_v2/` | The result tables (CSV) of the article |
+| `AFPredictionScripts/run_output/article_figures/` | Figures 2–4 and S1–S4 of the article |
+| `AFPredictionScripts/run_output/curves/` | The points of the ROC and precision–recall curves of Figure S1 |
+| `AFPredictionScripts/run_output/final_E2F/` | The tables written by the `final_E2F` scripts, which the result tables of the article build on |
+| `AFPredictionScripts/data_cohorts/` | Icentia11k patient IDs used in the analysis |
 
 For CPSC2021, LT-ECG and LT-PPG, the tables in `final_E2F/` were computed from the stored window files. The article uses the window files built by `cpsc2021_afib/` and `lt_all_patients/`; their results are in `corrected_datasets/final_tables_v2/`.
 
 The databases themselves are public and are not included. To set up and run:
 
-- Set the dataset locations in `staging/code/main/paths.py` and at the top of the window-building scripts.
-- Every script writes its output under `staging/run_output/`.
+- Set the dataset locations in `AFPredictionScripts/code/main/paths.py` and at the top of the window-building scripts.
+- Every script writes its output under `AFPredictionScripts/run_output/`.
 - Most scripts refuse to overwrite existing outputs.
 
 **Requirements:** Python 3.12 with numpy, pandas, scikit-learn, scipy, matplotlib, joblib, pyarrow, wfdb and h5py.
@@ -65,7 +65,7 @@ The databases themselves are public and are not included. To set up and run:
 
 ## Scripts
 
-### `staging/code/library/`
+### `AFPredictionScripts/code/library/`
 
 | Script | What it does |
 |---|---|
@@ -74,7 +74,7 @@ The databases themselves are public and are not included. To set up and run:
 | `metrics2.py` | Provides the alarm state with a switch-off band and the episode-level evaluation of an alarm state. |
 | `window_hrv.py` | Computes the 26 base RR features of one window; the window-building scripts `C1` and `L1` use it. |
 
-### `staging/code/main/`
+### `AFPredictionScripts/code/main/`
 
 | Script | What it does |
 |---|---|
@@ -86,7 +86,7 @@ The databases themselves are public and are not included. To set up and run:
 | `04_scores.py` | Scores every window with the final models, applying rolling-max smoothing. |
 | `05_evaluate.py` | Evaluates windows and episodes with training and dataset-calibrated thresholds; the external scoring step uses it. |
 
-### `staging/code/featfix/` and `staging/code/iridia/`
+### `AFPredictionScripts/code/featfix/` and `AFPredictionScripts/code/iridia/`
 
 | Script | What it does |
 |---|---|
@@ -94,14 +94,14 @@ The databases themselves are public and are not included. To set up and run:
 | `F4_icentia_windows.py` | Does the same for the Icentia11k window files. |
 | `I0_build_iridia_windows.py` | Builds the IRIDIA-AF window file, with AF episodes taken from the raw rhythm labels. |
 
-### `staging/code/icentia/`
+### `AFPredictionScripts/code/icentia/`
 
 | Script | What it does |
 |---|---|
 | `08_icentia_build_and_score.py` | Builds Icentia11k windows from the raw annotations and scores them. |
 | `09_icentia_evaluate.py` | Evaluates Icentia11k at the window and episode level. |
 
-### `staging/code/cpsc2021_afib/`
+### `AFPredictionScripts/code/cpsc2021_afib/`
 
 | Script | What it does |
 |---|---|
@@ -110,14 +110,14 @@ The databases themselves are public and are not included. To set up and run:
 | `C8_af_only_without_flutter_patients.py` | Removes the two patients with atrial flutter from the AF-only scores; 74 patients remain (the CPSC2021 cohort of the article). |
 | `C9_robustness_without_flutter_patients.py` | Runs the random-shift comparison and confidence intervals of `F14` for that cohort (Table S6). |
 
-### `staging/code/lt_all_patients/`
+### `AFPredictionScripts/code/lt_all_patients/`
 
 | Script | What it does |
 |---|---|
 | `L1_build_lt_missing_patients.py` | Builds the LT-ECG and LT-PPG window files with all patients (45 and 42). |
 | `L2_score_lt_all.py` | Scores those windows with the final models. |
 
-### `staging/code/experiments/`
+### `AFPredictionScripts/code/experiments/`
 
 | Script | What it does |
 |---|---|
@@ -125,7 +125,7 @@ The databases themselves are public and are not included. To set up and run:
 | `min30/E2_icentia_min30.py` | Does the same for Icentia11k. |
 | `shdb_filters/G2_score_and_compare.py` | Scores external window files with the final models; `E1_externals_min30.py` calls it. |
 
-### `staging/code/final_E2F/`: evaluation
+### `AFPredictionScripts/code/final_E2F/`: evaluation
 
 | Script | What it does |
 |---|---|
@@ -153,7 +153,7 @@ The databases themselves are public and are not included. To set up and run:
 | `ablation_stages/ablation_external.py` | Runs the same ablation on the external datasets. |
 | `T2_tsne_E.py` | Analyzes differences between datasets: a dataset classifier, the pre-AF shift of each feature and cosine similarity between datasets. |
 
-### `staging/code/corrected_datasets/`: result tables of the article
+### `AFPredictionScripts/code/corrected_datasets/`: result tables of the article
 
 | Script | What it does |
 |---|---|
@@ -162,7 +162,7 @@ The databases themselves are public and are not included. To set up and run:
 | `R3b_final_tables_cpsc74.py` | Writes the result tables of the article: the rows of CPSC2021, LT-ECG and LT-PPG are replaced by the results of the 74-patient CPSC2021 cohort and of LT-ECG and LT-PPG with all patients (Tables S1, S4 and S6). |
 | `R4b_figures_cpsc74.py` | Draws Figures 2, 3 and S4 from those tables. |
 
-### `staging/code/final_E2F/`: figures
+### `AFPredictionScripts/code/final_E2F/`: figures
 
 | Script | What it does |
 |---|---|
@@ -171,7 +171,7 @@ The databases themselves are public and are not included. To set up and run:
 | `paper_fig03_alerts_v3.py` | Draws false alarms, lead time and model versus random alerts (Figure 3) and ECG versus wrist PPG (Figure S4). |
 | `paper_fig04_coeff.py` | Draws Figure 4 (coefficients of the 6 most influential features). |
 
-### `staging/code/curves/` and `staging/code/example_patient/`
+### `AFPredictionScripts/code/curves/` and `AFPredictionScripts/code/example_patient/`
 
 | Script | What it does |
 |---|---|
@@ -179,7 +179,7 @@ The databases themselves are public and are not included. To set up and run:
 | `curves/W2_roc_pr_curves_tall.py` | Draws Figure S1 from the saved curves. |
 | `example_patient/E2_example_alert.py` | Draws Figure S2: the scores, the alert switch-on times and the RR intervals before the first AF onset of one holdout recording. |
 
-### `staging/code/supplementary/`
+### `AFPredictionScripts/code/supplementary/`
 
 | Script | What it does |
 |---|---|

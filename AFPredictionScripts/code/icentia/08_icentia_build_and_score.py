@@ -1,5 +1,5 @@
 """Icentia11k: windows built from the raw annotations and scored with the final models.
-Cohort: staging/data_cohorts/icentia_final_cohort_ids.csv.
+Cohort: AFPredictionScripts/data_cohorts/icentia_final_cohort_ids.csv.
   * beats = beat annotations N, S, V, Q; RR = consecutive beats
   * AF from the '(AFIB' rhythm marker to the next rhythm marker; AF blocks < 120 s apart merged into one episode
   * windows 120 s, step 10 s; dropped if the window start or midpoint lies in AF

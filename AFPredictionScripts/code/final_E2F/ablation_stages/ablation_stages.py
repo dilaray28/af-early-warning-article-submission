@@ -1,10 +1,14 @@
-"""Stage ablation on the SHDB-AF holdout at matched window recall: same variants and fits as
-ablation_stages.py; the threshold is set on the holdout so that every variant reaches the same window recall.
-Output: run_output/final_E2F/supplementary/ablation_stages/ablation_matched_recall_holdout.csv"""
+"""Stage ablation on the SHDB-AF holdout (Table S5):
+  Stage 1 only : the hazard score (current value and its 5-min maximum) as the alert score
+  Stage 2 only : Stage-2 elastic-net retrained without the 4 hazard features (26 base + 72 trend), same setting,
+                 training windows and patient weights as the final models
+  Stage 1 + 2  : the final models
+Thresholds at 80% window recall on the training patients; all variants evaluated on the same holdout windows.
+Output: run_output/final_E2F/supplementary/ablation_stages/ablation_stages_holdout.csv"""
 import os, sys, time
 import numpy as np, pandas as pd, joblib
 from sklearn.metrics import roc_auc_score, average_precision_score, precision_recall_curve
-C = r"C:\Users\<user>\Heart\af-early-warning-article-submission\staging\code"
+C = r"C:\Users\<user>\Heart\af-early-warning-article-submission\AFPredictionScripts\code"
 sys.path.insert(0, os.path.join(C, "main")); sys.path.insert(0, os.path.join(C, "library"))
 from paths import OUT
 import common
@@ -52,30 +56,27 @@ def metrics(y, ps, thr):
 
 
 S2 = joblib.load(os.path.join(OUT, "models", "stage2_A_insample_hazard.joblib"))
-
-
-def lift_at(y, p, r):
-    _, rec, th = precision_recall_curve(y, p); i = np.where(rec[:-1] >= r)[0]; t = th[i[np.argmax(th[i])]]
-    f = p >= t; return y[f].mean() / y.mean(), f[y == 1].mean() * 100
-
-
-rows, S = [], {"tl": ho.tl.values[okh]}
+rows = []
 for m, lbl in MODELS.items():
-    yh = ho.loc[okh, lbl].values.astype(int); sc = {}
-    sc["Stage 1 only (hazard, current)"] = smooth(place(ho.loc[okh, "haz20_last"].values, okh, len(ho)), ho.tl.values)[okh]
-    sc["Stage 1 only (hazard, 5-min max)"] = smooth(place(ho.loc[okh, "haz20_max_5m"].values, okh, len(ho)), ho.tl.values)[okh]
-    for name, cols in (("One-stage (26 base features)", BASE26), ("Stage 2 only (98 features, no hazard)", F98)):
-        mdl = make_pipe().fit(trk[cols].values, trk[lbl].values, clf__sample_weight=soft_w(trk.UID.values))
-        sc[name] = smooth(place(mdl.predict_proba(ho.loc[okh, cols].values)[:, 1], okh, len(ho)), ho.tl.values)[okh]
-    sc["Stage 1 + Stage 2 (final model)"] = smooth(place(S2["models"][m].predict_proba(ho.loc[okh, FEATS].values)[:, 1], okh, len(ho)), ho.tl.values)[okh]
-    for name, p in sc.items():
-        r = dict(model=m, variant=name, pr_auc=average_precision_score(yh, p), prevalence=yh.mean() * 100)
-        for rr in (0.5, 0.8, 0.9):
-            l, wr = lift_at(yh, p, rr); r[f"lift_at_{int(rr*100)}"] = l; r[f"recall_reached_{int(rr*100)}"] = wr
-        rows.append(r); S[f"{m} | {name}"] = p
-    S[f"{m} | label"] = yh
+    yh = ho.loc[okh, lbl].values.astype(int)
+    # Stage 1 only (current value, and 5-min maximum)
+    for name, col in (("Stage 1 only (hazard, current)", "haz20_last"), ("Stage 1 only (hazard, 5-min max)", "haz20_max_5m")):
+        st = smooth(place(tr.loc[okt, col].values, okt, len(tr)), tr.tl.values); th = thr80(tr.loc[okt, lbl].values, st[okt])
+        sh = smooth(place(ho.loc[okh, col].values, okh, len(ho)), ho.tl.values)
+        rows.append(dict(model=m, variant=name, threshold=th, **metrics(yh, sh[okh], th)))
+    # Stage 2 only (98 features, no hazard), thresholds from 5-fold OOF
+    Xt = trk[F98].values; oof_k = np.zeros(len(trk))
+    for k in range(5):
+        a = trk.fold.values != k
+        oof_k[~a] = make_pipe().fit(Xt[a], trk.loc[a, lbl].values, clf__sample_weight=soft_w(trk.UID.values[a])).predict_proba(Xt[~a])[:, 1]
+    th = thr80(trk[lbl].values, smooth(place(oof_k, okt, len(tr)), tr.tl.values)[okt])
+    mdl = make_pipe().fit(Xt, trk[lbl].values, clf__sample_weight=soft_w(trk.UID.values))
+    sh = smooth(place(mdl.predict_proba(ho.loc[okh, F98].values)[:, 1], okh, len(ho)), ho.tl.values)
+    rows.append(dict(model=m, variant="Stage 2 only (98 features, no hazard)", threshold=th, **metrics(yh, sh[okh], th)))
+    # Stage 1 + 2 (installed final model and threshold)
+    sh = smooth(place(S2["models"][m].predict_proba(ho.loc[okh, FEATS].values)[:, 1], okh, len(ho)), ho.tl.values)
+    rows.append(dict(model=m, variant="Stage 1 + Stage 2 (final model)", threshold=S2["thresholds"][m], **metrics(yh, sh[okh], S2["thresholds"][m])))
     print(m, f"[{time.time()-t0:.0f}s]", flush=True)
-R = pd.DataFrame(rows); R.to_csv(os.path.join(SAVE, "ablation_matched_recall_holdout.csv"), index=False)
-pd.DataFrame(S).to_parquet(os.path.join(SAVE, "ablation_holdout_scores.parquet"), index=False)
+R = pd.DataFrame(rows); R.to_csv(os.path.join(SAVE, "ablation_stages_holdout.csv"), index=False)
 print(R.round(3).to_string(index=False))
 print("holdout windows evaluated:", int(okh.sum()))
